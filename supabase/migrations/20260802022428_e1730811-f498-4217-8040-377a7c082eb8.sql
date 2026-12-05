@@ -1,0 +1,6 @@
+UPDATE public.students SET name='A.PoorvaPriyan', standard='2nd Standard', photo_url='/__l5e/assets-v1/e6085451-4a1c-4eb7-8e25-9550f487d225/poorvapriyan.png' WHERE id='18f58110-e17d-4213-bc72-fef8daefcc41';
+UPDATE public.students SET name='R.SreeYashika', standard='2nd Standard', photo_url='/__l5e/assets-v1/35ff5402-0ef0-47b0-8b66-a55bfe5c4f54/sreeyashika.png' WHERE id='8f528b5c-9798-4811-b769-f76d0ca7605c';
+UPDATE public.students SET name='R.Lathika', standard='5th Standard', photo_url='/__l5e/assets-v1/df5c1557-c618-425f-a4e0-5e95cc934f66/lathika.png' WHERE id='def9c7a7-d9a6-4fbe-a7d5-87c33bed2d89';
+UPDATE public.students SET name='Dhanya', standard='5th Standard', photo_url='/__l5e/assets-v1/5f4931b3-a271-4159-b76a-237bebf014ef/dhanya.png' WHERE id='445dd0b6-159f-4432-bec7-94d28d4dc0a3';
+DELETE FROM public.payments WHERE student_id IN ('c0a386e5-88d5-477a-84df-4a247c9c1d77','d2da2475-8667-43cb-9f0d-07c844fd6a5d','b3f3bff1-ee75-4535-ab6b-8baef5c808ac','0cd47f72-6063-43a1-9d28-e2cf07ca50ab');
+DELETE FROM public.students WHERE id IN ('c0a386e5-88d5-477a-84df-4a247c9c1d77','d2da2475-8667-43cb-9f0d-07c844fd6a5d','b3f3bff1-ee75-4535-ab6b-8baef5c808ac','0cd47f72-6063-43a1-9d28-e2cf07ca50ab');

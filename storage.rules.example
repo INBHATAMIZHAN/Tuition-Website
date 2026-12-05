@@ -1,0 +1,20 @@
+// Firebase Storage rules for the Inba Academy site WITH admin lock-down.
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+    function smallImage() {
+      return request.resource.size < 10 * 1024 * 1024 && request.resource.contentType.matches('image/.*');
+    }
+
+    // Pictures the admin uploads (profile photos, hero image, tree art)
+    match /site/{file}     { allow read: if true; allow write: if isAdmin() && smallImage(); }
+    match /students/{file} { allow read: if true; allow write: if isAdmin() && smallImage(); }
+
+    // Uploads from the public forms (payment screenshots + new-student photos)
+    match /admissions/{file} { allow read: if true; allow create: if smallImage(); }
+    match /payments/{file}   { allow read: if true; allow create: if smallImage(); }
+  }
+}

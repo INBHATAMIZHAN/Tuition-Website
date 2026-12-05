@@ -1,0 +1,50 @@
+// Firestore rules for the Inba Academy site WITH admin lock-down.
+// Requires FIREBASE_SERVICE_ACCOUNT_JSON to be set (see ADMIN_SETUP.md) so the admin
+// is signed in to Firebase with an `admin` claim.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    // Student profiles: everyone reads; only the admin can mark a fee as paid;
+    // visitors may submit a pending verification state after starting payment.
+    match /students/{id} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() ||
+        (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['monthly_fee_status', 'fee_paid_at']) &&
+          request.resource.data.monthly_fee_status == 'pending_verification' &&
+          request.resource.data.fee_paid_at == null &&
+          resource.data.monthly_fee_status != 'paid'
+        );
+    }
+
+    // Website text, quotes, theme, "roster seeded" flag
+    match /site/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // New Joining requests contain parents' phone numbers: visitors can send, only the admin can read.
+    match /admissions/{id} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /payments/{id} {
+      allow create: if isAdmin() ||
+        (
+          request.resource.data.status == 'pending' &&
+          request.resource.data.method == 'upi_app' &&
+          request.resource.data.screenshot_url == null &&
+          request.resource.data.student_id is string &&
+          request.resource.data.amount ==
+            get(/databases/$(database)/documents/students/$(request.resource.data.student_id)).data.monthly_fee_amount
+        );
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
