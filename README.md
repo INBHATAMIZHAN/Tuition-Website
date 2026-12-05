@@ -11,7 +11,7 @@ A responsive website for Inba Tutorial Academy (1st – 5th Standard).
 - **New Joining** (`/admission`) – admission form for new students.
 
 ## Tech
-TanStack Start + React, Tailwind CSS v4, Firebase (live student data), Supabase.
+TanStack Start + React, Tailwind CSS v4, Firebase Authentication, Firestore, Storage, and Analytics.
 
 ## Run locally
 ```bash

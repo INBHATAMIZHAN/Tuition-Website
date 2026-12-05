@@ -1,10 +1,17 @@
 import { initializeApp, getApps, type FirebaseApp } from "firebase/app";
+import { getAnalytics, isSupported, type Analytics } from "firebase/analytics";
 import { getAuth, type Auth } from "firebase/auth";
 import { getFirestore, type Firestore } from "firebase/firestore";
 import { getStorage, type FirebaseStorage } from "firebase/storage";
 import { getFirebaseConfig } from "@/lib/firebase-config.functions";
 
-type Bundle = { app: FirebaseApp; db: Firestore; storage: FirebaseStorage; auth: Auth };
+type Bundle = {
+  app: FirebaseApp;
+  db: Firestore;
+  storage: FirebaseStorage;
+  auth: Auth;
+  analytics?: Analytics;
+};
 
 let bundle: Promise<Bundle> | null = null;
 
@@ -14,7 +21,15 @@ export function firebase(): Promise<Bundle> {
     bundle = (async () => {
       const config = await getFirebaseConfig();
       const app = getApps()[0] ?? initializeApp(config);
-      return { app, db: getFirestore(app), storage: getStorage(app), auth: getAuth(app) };
+      const analytics =
+        typeof window !== "undefined" && (await isSupported()) ? getAnalytics(app) : undefined;
+      return {
+        app,
+        db: getFirestore(app),
+        storage: getStorage(app),
+        auth: getAuth(app),
+        analytics,
+      };
     })();
   }
   return bundle;
