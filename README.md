@@ -19,3 +19,6 @@ npm install   # or: bun install
 npm run dev
 npm run build
 ```
+
+## Deploy to Vercel
+Vercel builds use Nitro's Vercel preset to package the server-rendered app and its static assets. Leave Vercel's Output Directory override unset; the build does not produce a static-only `dist` directory.
